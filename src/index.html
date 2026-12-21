@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171522" />
+    <title>RESIN — desktop widgets</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand drag-region">
+          <span class="brand-mark" aria-hidden="true">r</span>
+          <span>RESIN</span>
+          <span class="live-dot" aria-label="Live"></span>
+        </div>
+        <nav class="top-actions" aria-label="Window controls">
+          <button class="icon-button" id="pin-button" aria-label="Toggle always on top" title="Always on top">⌖</button>
+          <button class="icon-button" id="minimize-button" aria-label="Minimize">−</button>
+          <button class="icon-button close-button" id="close-button" aria-label="Quit RESIN">×</button>
+        </nav>
+      </header>
+
+      <section class="clock-card glass-card">
+        <div class="card-kicker"><span class="sparkle">✳</span> YOUR SPACE, YOUR PACE</div>
+        <div class="clock-row">
+          <div>
+            <time id="clock">09:41</time>
+            <div id="date" class="date-line">Monday, June 24</div>
+          </div>
+          <div class="orb" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="clock-footer">
+          <span class="weather-icon" aria-hidden="true">✧</span>
+          <span>Make today a little softer.</span>
+        </div>
+      </section>
+
+      <section class="music-card glass-card" aria-label="Music player">
+        <div class="section-heading">
+          <div><span class="section-icon music-icon">♫</span><span>Now playing</span></div>
+          <label class="text-button add-track" for="audio-files">+ ADD TRACK</label>
+          <input id="audio-files" type="file" accept="audio/*" multiple hidden />
+        </div>
+        <div class="track">
+          <div class="album-art" aria-hidden="true"><span>✳</span></div>
+          <div class="track-copy">
+            <strong id="track-title">Add a track</strong>
+            <span id="track-artist">Play music from your device</span>
+          </div>
+          <button class="icon-button heart-button" id="like-button" aria-label="Like track">♡</button>
+        </div>
+        <div class="progress-wrap">
+          <input id="progress" type="range" min="0" max="100" value="34" aria-label="Track progress" />
+          <div class="progress-time"><span id="elapsed">1:12</span><span id="duration">3:32</span></div>
+        </div>
+        <div class="player-controls">
+          <button class="player-side" id="shuffle-button" aria-label="Toggle shuffle">⤨</button>
+          <button class="player-side" id="previous-button" aria-label="Previous track">‹</button>
+          <button class="play-button" id="play-button" aria-label="Play">▶</button>
+          <button class="player-side" id="next-button" aria-label="Next track">›</button>
+          <button class="player-side" id="repeat-button" aria-label="Toggle repeat">↻</button>
+        </div>
+      </section>
+
+      <section class="focus-card glass-card" aria-label="Focus note">
+        <div class="section-heading">
+          <div><span class="section-icon focus-icon">✦</span><span>A little intention</span></div>
+          <button class="text-button" id="edit-note">EDIT</button>
+        </div>
+        <p id="focus-note" contenteditable="false">Slow down. You're right where you need to be.</p>
+        <div class="focus-bottom"><span>✧</span> A gentle reminder, just for you</div>
+      </section>
+
+      <footer class="bottom-bar">
+        <div class="theme-picker" aria-label="Choose a theme">
+          <button class="theme-dot theme-lilac selected" data-theme="lilac" aria-label="Lilac theme" title="Lilac"></button>
+          <button class="theme-dot theme-ocean" data-theme="ocean" aria-label="Ocean theme" title="Ocean"></button>
+          <button class="theme-dot theme-sunset" data-theme="sunset" aria-label="Sunset theme" title="Sunset"></button>
+          <button class="theme-dot theme-moss" data-theme="moss" aria-label="Moss theme" title="Moss"></button>
+        </div>
+        <span class="bottom-label">MADE OF LITTLE MOMENTS</span>
+        <button class="settings-button" id="settings-button" aria-label="Open settings" title="Settings">⚙</button>
+      </footer>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>
